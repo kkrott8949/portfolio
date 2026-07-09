@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Grand Maître — Portfolio BTS SIO SISR</title>
+  <meta name="description" content="Portfolio E5 — BTS SIO option SISR, promotion 2024-2026, Essonne (91)" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; -webkit-font-smoothing: antialiased; }
+    :root {
+      --orange: #ff6b6b; --peach: #ff9a3c; --yellow: #ffd93d;
+      --green: #6bcb77; --blue: #4d96ff; --purple: #845ef7;
+      --text: #1a1a1a; --muted: #888; --white: #ffffff;
+      --r-sm: 12px; --r-md: 16px; --r-lg: 20px; --r-pill: 980px;
+    }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; background: #fff; color: var(--text); overflow-x: hidden; }
+
+    /* PROGRESS */
+    .progress-bar { position: fixed; top: 0; left: 0; right: 0; height: 3px; z-index: 1000; }
+    .progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--orange), var(--yellow), var(--green), var(--blue)); transition: width 0.1s; border-radius: 2px; }
+
+    /* NAV */
+    nav { position: fixed; top: 0; left: 0; right: 0; z-index: 999; background: rgba(255,255,255,0.88); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border-bottom: 1px solid rgba(0,0,0,0.06); display: flex; justify-content: space-between; align-items: center; padding: 14px 40px; }
+    .nav-logo { font-size: 17px; font-weight: 800; color: var(--text); letter-spacing: -0.5px; text-decoration: none; }
+    .nav-logo span { color: var(--orange); }
+    .nav-links { display: flex; gap: 28px; list-style: none; }
+    .nav-links a { font-size: 13px; font-weight: 500; color: var(--muted); text-decoration: none; transition: color 0.2s; }
+    .nav-links a:hover { color: var(--text); }
+    .nav-cta { background: var(--text) !important; color: #fff !important; padding: 8px 18px; border-radius: var(--r-pill); font-weight: 700 !important; }
+    .nav-burger { display: none; flex-direction: column; gap: 5px; cursor: pointer; background: none; border: none; padding: 4px; }
+    .nav-burger span { display: block; width: 22px; height: 2px; background: var(--text); border-radius: 2px; transition: all 0.3s; }
+
+    /* SECTIONS */
+    section { min-height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 120px 40px 80px; }
+    .reveal { opacity: 0; transform: translateY(36px); transition: opacity 0.75s ease, transform 0.75s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    .d1 { transition-delay: 0.1s; } .d2 { transition-delay: 0.2s; } .d3 { transition-delay: 0.3s; } .d4 { transition-delay: 0.4s; }
+
+    /* CHIP */
+    .chip { display: inline-flex; align-items: center; gap: 6px; padding: 5px 14px; border-radius: var(--r-pill); font-size: 11px; font-weight: 700; letter-spacing: 0.3px; margin-bottom: 18px; }
+    .chip-dot { width: 7px; height: 7px; border-radius: 50%; background: currentColor; animation: pulse 2s infinite; }
+    @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.5;transform:scale(1.4)} }
+
+    /* EYEBROW / TITLE */
+    .sec-eyebrow { font-size: 11px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 12px; text-align: center; }
+    .sec-title { font-size: clamp(32px, 5vw, 48px); font-weight: 800; letter-spacing: -2px; line-height: 1.05; text-align: center; margin-bottom: 12px; }
+    .sec-sub { font-size: 15px; color: var(--muted); line-height: 1.7; text-align: center; max-width: 480px; margin-bottom: 40px; }
+
+    /* HERO */
+    #hero { background: linear-gradient(160deg,#fff5f5 0%,#fff9e6 40%,#f0fff4 70%,#e8f4ff 100%); text-align: center; }
+    .hero-tag { display: inline-flex; align-items: center; gap: 8px; background: #fff; border: 1px solid rgba(0,0,0,0.07); border-radius: var(--r-pill); padding: 6px 16px; font-size: 12px; font-weight: 600; color: #555; margin-bottom: 28px; box-shadow: 0 2px 12px rgba(0,0,0,0.06); }
+    .hero-tag-dot { width: 8px; height: 8px; border-radius: 50%; background: linear-gradient(135deg,var(--orange),var(--yellow)); animation: pulse 2s infinite; }
+    .hero-title { font-size: clamp(48px,9vw,82px); font-weight: 900; line-height: 1; letter-spacing: -3px; color: var(--text); margin-bottom: 20px; }
+    .wave { display: inline-block; animation: wave 2.5s ease-in-out infinite; transform-origin: 70% 70%; }
+    @keyframes wave { 0%,100%{transform:rotate(0)} 20%{transform:rotate(20deg)} 40%{transform:rotate(-8deg)} 60%{transform:rotate(12deg)} }
+    .grad-name { background: linear-gradient(135deg,var(--blue),var(--purple)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+    .hero-sub { font-size: 18px; color: var(--muted); line-height: 1.7; max-width: 460px; margin: 0 auto 36px; }
+    .hero-btns { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-bottom: 52px; }
+    .btn { padding: 13px 26px; border-radius: var(--r-pill); font-size: 15px; font-weight: 700; cursor: pointer; border: none; text-decoration: none; display: inline-flex; align-items: center; gap: 7px; transition: transform 0.15s, box-shadow 0.15s; }
+    .btn:hover { transform: translateY(-2px); box-shadow: 0 10px 28px rgba(0,0,0,0.15); }
+    .btn-primary { background: linear-gradient(135deg,var(--orange),var(--peach)); color: #fff; }
+    .btn-secondary { background: linear-gradient(135deg,var(--blue),var(--purple)); color: #fff; }
+    .btn-outline { background: #fff; color: var(--text); border: 1.5px solid rgba(0,0,0,0.1); box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
+    .hero-emojis { display: flex; gap: 24px; justify-content: center; font-size: 28px; }
+    .hero-emojis span { display: inline-block; animation: float 3s ease-in-out infinite; }
+    .hero-emojis span:nth-child(2){animation-delay:.3s} .hero-emojis span:nth-child(3){animation-delay:.6s} .hero-emojis span:nth-child(4){animation-delay:.9s} .hero-emojis span:nth-child(5){animation-delay:1.2s}
+    @keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-10px)} }
+
+    /* ABOUT */
+    #apropos { background: linear-gradient(160deg,#e8f4ff 0%,#f5e8ff 100%); }
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; max-width: 780px; width: 100%; }
+    .about-main { grid-column: 1/-1; background: #fff; border-radius: var(--r-lg); padding: 28px 32px; display: flex; align-items: flex-start; gap: 22px; box-shadow: 0 4px 24px rgba(77,150,255,0.1); }
+    .avatar { width: 68px; height: 68px; border-radius: 50%; background: linear-gradient(135deg,var(--blue),var(--purple)); display: flex; align-items: center; justify-content: center; font-size: 22px; font-weight: 900; color: #fff; flex-shrink: 0; letter-spacing: -1px; }
+    .abt-name { font-size: 21px; font-weight: 800; letter-spacing: -0.5px; }
+    .abt-role { font-size: 14px; color: var(--muted); margin-top: 3px; }
+    .abt-loc { font-size: 13px; color: var(--blue); margin-top: 5px; font-weight: 600; }
+    .abt-desc { font-size: 14px; color: #555; line-height: 1.8; margin-top: 14px; padding-top: 14px; border-top: 1px solid #f0f0f0; }
+    .stat-card { background: #fff; border-radius: var(--r-md); padding: 22px 20px; text-align: center; box-shadow: 0 4px 16px rgba(0,0,0,0.06); }
+    .stat-n { font-size: 36px; font-weight: 900; letter-spacing: -1.5px; line-height: 1; }
+    .stat-l { font-size: 12px; color: var(--muted); margin-top: 6px; font-weight: 500; }
+    .go { background: linear-gradient(135deg,var(--orange),var(--peach)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+    .gg { background: linear-gradient(135deg,var(--green),var(--blue)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+    .gp { background: linear-gradient(135deg,var(--purple),var(--blue)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+
+    /* SOCIETE */
+    #societe { background: linear-gradient(160deg,#fff9e6 0%,#fff0f0 100%); }
+    .soc-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 12px; max-width: 600px; width: 100%; }
+    .soc-card { background: #fff; border-radius: var(--r-md); padding: 20px 22px; box-shadow: 0 4px 16px rgba(0,0,0,0.06); transition: transform 0.2s, box-shadow 0.2s; }
+    .soc-card:hover { transform: translateY(-3px); box-shadow: 0 8px 28px rgba(0,0,0,0.1); }
+    .soc-emoji { font-size: 24px; margin-bottom: 10px; }
+    .soc-label { font-size: 10px; color: #bbb; font-weight: 700; letter-spacing: 0.5px; text-transform: uppercase; margin-bottom: 5px; }
+    .soc-val { font-size: 15px; font-weight: 700; }
+    .soc-full { grid-column: 1/-1; }
+
+    /* PPE */
+    #projets { background: linear-gradient(160deg,#f0fff4 0%,#e8f4ff 100%); }
+    .ppe-list { display: flex; flex-direction: column; gap: 12px; max-width: 680px; width: 100%; }
+    .ppe-card { background: #fff; border-radius: var(--r-md); padding: 20px 22px; display: flex; align-items: center; gap: 18px; box-shadow: 0 4px 16px rgba(0,0,0,0.05); text-decoration: none; color: inherit; transition: transform 0.2s, box-shadow 0.2s; }
+    .ppe-card:hover { transform: translateY(-3px); box-shadow: 0 12px 32px rgba(0,0,0,0.1); }
+    .ppe-num { width: 46px; height: 46px; border-radius: 13px; display: flex; align-items: center; justify-content: center; font-size: 16px; font-weight: 900; color: #fff; flex-shrink: 0; }
+    .n1{background:linear-gradient(135deg,#ff6b6b,#ff9a3c)} .n2{background:linear-gradient(135deg,#ffd93d,#ff9a3c)} .n3{background:linear-gradient(135deg,#6bcb77,#4d96ff)} .n4{background:linear-gradient(135deg,#845ef7,#4d96ff)}
+    .ppe-info { flex: 1; }
+    .ppe-title { font-size: 15px; font-weight: 700; margin-bottom: 3px; }
+    .ppe-tech { font-size: 12px; color: var(--muted); margin-bottom: 8px; }
+    .ppe-tags { display: flex; flex-wrap: wrap; gap: 5px; }
+    .tag-pill { font-size: 10px; padding: 3px 9px; border-radius: var(--r-pill); font-weight: 600; background: #f0f0f0; color: #555; }
+    .ppe-status { font-size: 11px; padding: 5px 12px; border-radius: var(--r-pill); font-weight: 700; flex-shrink: 0; }
+    .s-done { background: #e8f8ea; color: #1a6b2a; }
+    .s-wip  { background: #fff3e0; color: #b84f00; }
+    .ppe-arr { font-size: 20px; color: #ccc; flex-shrink: 0; transition: transform 0.2s, color 0.2s; }
+    .ppe-card:hover .ppe-arr { transform: translateX(4px); color: var(--blue); }
+
+    /* VEILLE */
+    #veille { background: linear-gradient(160deg,#f5e8ff 0%,#e8f4ff 100%); }
+    .veille-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; max-width: 720px; width: 100%; }
+    .v-card { background: #fff; border-radius: var(--r-md); padding: 20px; display: flex; gap: 14px; box-shadow: 0 4px 16px rgba(0,0,0,0.05); transition: transform 0.2s, box-shadow 0.2s; }
+    .v-card:hover { transform: translateY(-3px); box-shadow: 0 10px 28px rgba(0,0,0,0.1); }
+    .v-emoji { font-size: 26px; flex-shrink: 0; }
+    .v-meta { font-size: 10px; color: #bbb; font-weight: 700; letter-spacing: 0.5px; text-transform: uppercase; margin-bottom: 6px; }
+    .v-title { font-size: 13px; font-weight: 700; line-height: 1.5; margin-bottom: 8px; }
+    .v-src { display: inline-block; font-size: 10px; background: #f0eeff; color: var(--purple); padding: 3px 9px; border-radius: var(--r-pill); font-weight: 700; }
+
+    /* CONTACT */
+    #contact { background: linear-gradient(160deg,#fff5f5 0%,#fff9e6 50%,#e8f4ff 100%); text-align: center; }
+    .contact-emoji { font-size: 52px; margin-bottom: 20px; display: block; }
+    .contact-title { font-size: clamp(36px,6vw,58px); font-weight: 900; letter-spacing: -3px; line-height: 1.05; margin-bottom: 14px; }
+    .contact-title .grad { background: linear-gradient(135deg,var(--orange),var(--purple)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+    .contact-sub { font-size: 16px; color: var(--muted); line-height: 1.7; max-width: 420px; margin: 0 auto 36px; }
+    .contact-links { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+    .c-btn { background: #fff; border: 1.5px solid rgba(0,0,0,0.08); border-radius: var(--r-pill); padding: 13px 22px; font-size: 14px; font-weight: 700; color: var(--text); cursor: pointer; display: inline-flex; align-items: center; gap: 9px; text-decoration: none; box-shadow: 0 2px 10px rgba(0,0,0,0.06); transition: all 0.2s; }
+    .c-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,0.12); }
+
+    /* FOOTER */
+    footer { background: var(--text); color: #555; text-align: center; padding: 28px 40px; font-size: 12px; letter-spacing: 0.5px; }
+    footer span { color: var(--orange); }
+
+    /* SCROLL TOP */
+    .scroll-top { position: fixed; bottom: 28px; right: 28px; width: 46px; height: 46px; border-radius: 50%; background: linear-gradient(135deg,var(--orange),var(--purple)); color: #fff; font-size: 20px; display: flex; align-items: center; justify-content: center; cursor: pointer; border: none; box-shadow: 0 4px 16px rgba(0,0,0,0.2); opacity: 0; transform: translateY(10px); transition: opacity 0.3s, transform 0.3s; z-index: 900; text-decoration: none; }
+    .scroll-top.show { opacity: 1; transform: translateY(0); }
+    .scroll-top:hover { box-shadow: 0 8px 24px rgba(0,0,0,0.25); }
+
+    /* MOBILE */
+    @media (max-width: 700px) {
+      nav { padding: 12px 20px; }
+      .nav-links { display: none; }
+      .nav-links.open { display: flex; flex-direction: column; position: fixed; top: 54px; left: 0; right: 0; background: rgba(255,255,255,0.97); padding: 20px 24px; border-bottom: 1px solid #eee; gap: 18px; z-index: 998; }
+      .nav-burger { display: flex; }
+      section { padding: 100px 20px 60px; }
+      .about-grid { grid-template-columns: 1fr; }
+      .about-main { flex-direction: column; }
+      .soc-grid, .veille-grid { grid-template-columns: 1fr; }
+      .ppe-arr { display: none; }
+    }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; } }
+  </style>
+</head>
+<body>
+
+<div class="progress-bar"><div class="progress-fill" id="progress"></div></div>
+
+<nav>
+  <a href="#hero" class="nav-logo">GM<span>.</span>dev</a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#apropos">À propos</a></li>
+    <li><a href="#societe">Société</a></li>
+    <li><a href="#projets">Projets</a></li>
+    <li><a href="#veille">Veille</a></li>
+    <li><a href="#contact" class="nav-cta">Contact</a></li>
+  </ul>
+  <button class="nav-burger" id="burger" aria-label="Menu" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-tag reveal">
+    <div class="hero-tag-dot"></div>
+    Portfolio E5 &nbsp;·&nbsp; BTS SIO SISR &nbsp;·&nbsp; 2024–2026
+  </div>
+  <h1 class="hero-title reveal d1">
+    <span class="wave">👋</span> Salut,<br>
+    je suis <span class="grad-name">Grand Maître</span>
+  </h1>
+  <p class="hero-sub reveal d2">Étudiant passionné par les réseaux, les systèmes<br>et tout ce qui clignote dans une salle serveur.</p>
+  <div class="hero-btns reveal d3">
+    <a href="#projets" class="btn btn-primary">🚀 Mes projets</a>
+    <a href="#apropos" class="btn btn-secondary">✨ Mon parcours</a>
+    <a href="cv.pdf" class="btn btn-outline" download>📄 Télécharger CV</a>
+  </div>
+  <div class="hero-emojis reveal d4">
+    <span>🖥️</span><span>🔌</span><span>🛡️</span><span>⚙️</span><span>🌐</span>
+  </div>
+</section>
+
+<!-- À PROPOS -->
+<section id="apropos">
+  <div class="sec-eyebrow reveal" style="color:var(--blue)">À propos</div>
+  <h2 class="sec-title reveal d1">Mon parcours.</h2>
+  <p class="sec-sub reveal d2">Deux ans de formation sur le terrain, des vrais projets, de vraies machines.</p>
+  <div class="about-grid">
+    <div class="about-main reveal d1">
+      <div class="avatar">GM</div>
+      <div style="flex:1">
+        <div class="abt-name">Grand Maître</div>
+        <div class="abt-role">Étudiant BTS SIO · Option SISR</div>
+        <div class="abt-loc">📍 Essonne (91) · Île-de-France</div>
+        <p class="abt-desc">Passionné par l'administration systèmes et réseaux, je travaille sur des infrastructures réelles : switches Cisco, firewalls Palo Alto, Active Directory et gestion d'assets avec NetBox. J'aime comprendre comment tout s'imbrique, du câble RJ45 jusqu'à la GPO.</p>
+      </div>
+    </div>
+    <div class="stat-card reveal d2"><div class="stat-n go">4</div><div class="stat-l">PPE réalisés</div></div>
+    <div class="stat-card reveal d3"><div class="stat-n gg">12+</div><div class="stat-l">Technologies maîtrisées</div></div>
+    <div class="stat-card reveal d4" style="grid-column:1/-1"><div class="stat-n gp">2 ans</div><div class="stat-l">De formation & projets terrain</div></div>
+  </div>
+</section>
+
+<!-- SOCIÉTÉ -->
+<section id="societe">
+  <div class="chip reveal" style="background:#fff9e6;color:#7a5c00">🏢 Entreprise d'accueil</div>
+  <h2 class="sec-title reveal d1">La société.</h2>
+  <p class="sec-sub reveal d2">Présentation de la structure dans laquelle j'ai évolué durant ma formation BTS.</p>
+  <div class="soc-grid">
+    <div class="soc-card reveal d1"><div class="soc-emoji">⚖️</div><div class="soc-label">Forme juridique</div><div class="soc-val">À compléter</div></div>
+    <div class="soc-card reveal d2"><div class="soc-emoji">💼</div><div class="soc-label">Secteur d'activité</div><div class="soc-val">Informatique</div></div>
+    <div class="soc-card reveal d3"><div class="soc-emoji">👥</div><div class="soc-label">Effectif</div><div class="soc-val">— collaborateurs</div></div>
+    <div class="soc-card reveal d4"><div class="soc-emoji">📈</div><div class="soc-label">Chiffre d'affaires</div><div class="soc-val">— M€</div></div>
+    <div class="soc-card soc-full reveal d2" style="text-align:center">
+      <div class="soc-emoji">🗂️</div>
+      <div class="soc-label">Organigramme</div>
+      <div style="display:flex;flex-direction:column;align-items:center;gap:0;margin-top:12px">
+        <div style="background:linear-gradient(135deg,var(--blue),var(--purple));color:#fff;border-radius:10px;padding:8px 20px;font-size:13px;font-weight:700">Direction générale</div>
+        <div style="width:1px;height:20px;background:#ddd"></div>
+        <div style="display:flex;gap:20px;position:relative">
+          <div style="position:absolute;top:0;left:10%;right:10%;height:1px;background:#ddd"></div>
+          <div style="display:flex;flex-direction:column;align-items:center"><div style="width:1px;height:16px;background:#ddd"></div><div style="background:#fff0f5;color:var(--orange);border:1.5px solid #ffd0d0;border-radius:8px;padding:6px 14px;font-size:12px;font-weight:700">DSI</div></div>
+          <div style="display:flex;flex-direction:column;align-items:center"><div style="width:1px;height:16px;background:#ddd"></div><div style="background:#f0fff4;color:var(--green);border:1.5px solid #c0f0c8;border-radius:8px;padding:6px 14px;font-size:12px;font-weight:700">RH</div></div>
+          <div style="display:flex;flex-direction:column;align-items:center"><div style="width:1px;height:16px;background:#ddd"></div><div style="background:#e8f4ff;color:var(--blue);border:1.5px solid #c0d8ff;border-radius:8px;padding:6px 14px;font-size:12px;font-weight:700">Commercial</div></div>
+        </div>
+      </div>
+      <p style="font-size:11px;color:#ccc;margin-top:14px">À adapter selon votre entreprise réelle</p>
+    </div>
+  </div>
+</section>
+
+<!-- PROJETS -->
+<section id="projets">
+  <div class="chip reveal" style="background:#e8f8ea;color:#1a6b2a"><div class="chip-dot" style="background:#1a6b2a"></div>Réalisations</div>
+  <h2 class="sec-title reveal d1">Mes projets PPE.</h2>
+  <p class="sec-sub reveal d2">Quatre projets professionnels encadrés réalisés sur deux ans de formation.</p>
+  <div class="ppe-list">
+    <a href="#" class="ppe-card reveal d1">
+      <div class="ppe-num n1">01</div>
+      <div class="ppe-info">
+        <div class="ppe-title">Active Directory & GPO</div>
+        <div class="ppe-tech">Mise en place d'un annuaire AD avec stratégies de groupe</div>
+        <div class="ppe-tags"><span class="tag-pill">Windows Server</span><span class="tag-pill">PowerShell</span><span class="tag-pill">AD DS</span><span class="tag-pill">GPO</span></div>
+      </div>
+      <div class="ppe-status s-done">Terminé ✓</div>
+      <div class="ppe-arr">›</div>
+    </a>
+    <a href="#" class="ppe-card reveal d2">
+      <div class="ppe-num n2">02</div>
+      <div class="ppe-info">
+        <div class="ppe-title">IPAM avec NetBox</div>
+        <div class="ppe-tech">Documentation et gestion d'assets réseau via NetBox DCIM</div>
+        <div class="ppe-tags"><span class="tag-pill">NetBox</span><span class="tag-pill">DCIM/IPAM</span><span class="tag-pill">Cisco C1300</span><span class="tag-pill">Excel</span></div>
+      </div>
+      <div class="ppe-status s-done">Terminé ✓</div>
+      <div class="ppe-arr">›</div>
+    </a>
+    <a href="#" class="ppe-card reveal d3">
+      <div class="ppe-num n3">03</div>
+      <div class="ppe-info">
+        <div class="ppe-title">Wiki RESIOCLAGE — MediaWiki</div>
+        <div class="ppe-tech">Déploiement d'un wiki collaboratif pour l'association RESIOCLAGE</div>
+        <div class="ppe-tags"><span class="tag-pill">Ubuntu 24.04</span><span class="tag-pill">LAMP</span><span class="tag-pill">WampServer</span><span class="tag-pill">MediaWiki</span></div>
+      </div>
+      <div class="ppe-status s-done">Terminé ✓</div>
+      <div class="ppe-arr">›</div>
+    </a>
+    <a href="#" class="ppe-card reveal d4">
+      <div class="ppe-num n4">04</div>
+      <div class="ppe-info">
+        <div class="ppe-title">Infrastructure Cisco + Palo Alto</div>
+        <div class="ppe-tech">Stack switch avec EtherChannel et firewall Palo Alto</div>
+        <div class="ppe-tags"><span class="tag-pill">Cisco IOS</span><span class="tag-pill">EtherChannel</span><span class="tag-pill">LACP</span><span class="tag-pill">VLAN</span><span class="tag-pill">Palo Alto</span></div>
+      </div>
+      <div class="ppe-status s-wip">En cours 🔧</div>
+      <div class="ppe-arr">›</div>
+    </a>
+  </div>
+</section>
+
+<!-- VEILLE -->
+<section id="veille">
+  <div class="chip reveal" style="background:#f5e8ff;color:#6b1fb4"><div class="chip-dot" style="background:#6b1fb4"></div>Veille</div>
+  <h2 class="sec-title reveal d1">Rester curieux.</h2>
+  <p class="sec-sub reveal d2">Surveillance active des tendances en cybersécurité et infrastructure réseau.</p>
+  <div class="veille-grid">
+    <div class="v-card reveal d1"><div class="v-emoji">🛡️</div><div><div class="v-meta">Juin 2025 · Cybersécurité</div><div class="v-title">Vulnérabilités Zero-Day sur équipements Cisco IOS XE — que faire ?</div><span class="v-src">CERT-FR</span></div></div>
+    <div class="v-card reveal d2"><div class="v-emoji">🌐</div><div><div class="v-meta">Avril 2025 · Réseau</div><div class="v-title">SD-WAN : évolution des architectures d'entreprise en 2025</div><span class="v-src">LeMagIT</span></div></div>
+    <div class="v-card reveal d3"><div class="v-emoji">🤖</div><div><div class="v-meta">Mars 2025 · IA & Infra</div><div class="v-title">L'IA dans les outils d'admin réseau : NetBox AI et Cisco AIOps</div><span class="v-src">Cisco Blog</span></div></div>
+    <div class="v-card reveal d4"><div class="v-emoji">🔐</div><div><div class="v-meta">Février 2025 · Sécurité</div><div class="v-title">RGPD & DSI : les nouvelles obligations pour les PME en 2025</div><span class="v-src">CNIL · LeMagIT</span></div></div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <span class="contact-emoji reveal">🤝</span>
+  <h2 class="contact-title reveal d1">On reste<br><span class="grad">en contact ?</span></h2>
+  <p class="contact-sub reveal d2">Disponible pour tout échange autour de mon parcours, mes projets ou une opportunité professionnelle.</p>
+  <div class="contact-links reveal d3">
+    <a href="mailto:monmail@exemple.fr" class="c-btn">📧 monmail@exemple.fr</a>
+    <a href="https://github.com/ton-pseudo" target="_blank" rel="noopener" class="c-btn">💻 GitHub</a>
+    <a href="https://linkedin.com/in/ton-profil" target="_blank" rel="noopener" class="c-btn">💼 LinkedIn</a>
+  </div>
+</section>
+
+<footer>Portfolio E5 &nbsp;·&nbsp; BTS SIO SISR &nbsp;·&nbsp; <span>Grand Maître</span> &nbsp;·&nbsp; © 2026</footer>
+
+<a href="#hero" class="scroll-top" id="scrollTop" aria-label="Retour en haut">↑</a>
+
+<script>
+  const progress = document.getElementById('progress');
+  const scrollTop = document.getElementById('scrollTop');
+
+  window.addEventListener('scroll', () => {
+    const s = window.scrollY;
+    const t = document.body.scrollHeight - window.innerHeight;
+    progress.style.width = (t > 0 ? Math.round(s / t * 100) : 0) + '%';
+    scrollTop.classList.toggle('show', s > 400);
+  });
+
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  function toggleMenu() {
+    document.getElementById('navLinks').classList.toggle('open');
+  }
+  document.querySelectorAll('.nav-links a').forEach(a => {
+    a.addEventListener('click', () => document.getElementById('navLinks').classList.remove('open'));
+  });
+
+  const sections = document.querySelectorAll('section');
+  const navAs = document.querySelectorAll('.nav-links a:not(.nav-cta)');
+  window.addEventListener('scroll', () => {
+    let cur = '';
+    sections.forEach(s => { if (window.scrollY >= s.offsetTop - 120) cur = s.id; });
+    navAs.forEach(a => {
+      const active = a.getAttribute('href') === '#' + cur;
+      a.style.color = active ? '#1a1a1a' : '';
+      a.style.fontWeight = active ? '700' : '';
+    });
+  });
+</script>
+</body>
+</html>
